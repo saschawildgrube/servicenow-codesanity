@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="scan_table_check">
+    <scan_table_check action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>true</advanced>
+        <category>code_sanity</category>
+        <conditions/>
+        <description>An application should have at most 10,000 application files.</description>
+        <documentation_url/>
+        <finding_type>scan_finding</finding_type>
+        <name>CodeSanity - Application file count</name>
+        <priority>1</priority>
+        <resolution_details>Remove obsolete application files or split the application into smaller applications.</resolution_details>
+        <run_condition/>
+        <score_max>100</score_max>
+        <score_min>0</score_min>
+        <score_scale>1</score_scale>
+        <script><![CDATA[(function (engine) {
+
+	if (x_snc_codesanity.IsCheckApplicableToRecord())
+	{
+		var gaMetadata = new GlideAggregate('sys_metadata');
+		gaMetadata.addQuery('sys_scope','=',current.getUniqueValue());
+		gaMetadata.addAggregate('COUNT');
+		gaMetadata.query();
+
+		if (gaMetadata.next() && Number(gaMetadata.getAggregate('COUNT')) > 10000)
+		{
+			engine.finding.increment();
+		}
+	}
+
+})(engine);]]></script>
+        <short_description>An application should have at most 10,000 application files</short_description>
+        <sys_class_name>scan_table_check</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-01 09:56:40</sys_created_on>
+        <sys_id>8be1ac53ba78495a8603b1c53eccb624</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>CodeSanity - Application file count</sys_name>
+        <sys_package display_value="CodeSanity WORK IN PROGRESS" source="x_snc_codesanity">8ed42c23dbad0510bcced03cd39619ce</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="CodeSanity WORK IN PROGRESS">8ed42c23dbad0510bcced03cd39619ce</sys_scope>
+        <sys_update_name>scan_table_check_8be1ac53ba78495a8603b1c53eccb624</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-01 09:56:40</sys_updated_on>
+        <table>sys_app</table>
+        <use_manifest>false</use_manifest>
+    </scan_table_check>
+    <sys_translated_text action="delete_multiple" query="documentkey=8be1ac53ba78495a8603b1c53eccb624"/>
+</record_update>

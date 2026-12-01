@@ -24,7 +24,7 @@
         <sys_updated_on>2026-12-01 09:56:40</sys_updated_on>
         <table/>
         <test display_value="CodeSanity - Application file count">d52b0c49e9da4526a1caee1e93c392a6</test>
-        <timeout/>
+        <timeout>1970-01-01 00:10:00</timeout>
         <warning_message/>
     </sys_atf_step>
     <sys_variable_value action="delete_multiple" query="document_key=fded65102ec64794899a92d93a3606b9"/>
@@ -59,6 +59,42 @@
 &#13;
     var strCheck = '8be1ac53ba78495a8603b1c53eccb624';&#13;
     var strAppSysId = x_snc_devtools.AppCreate('Test Alpha','scoped','x_test_alpha');&#13;
+    if (!strAppSysId)&#13;
+    {&#13;
+        test.Log('Failed to create Test Alpha.');&#13;
+        test.SetResult(false);&#13;
+        return test.GetResult();&#13;
+    }&#13;
+    test.TestCase_InstanceScanCheck(strCheck, 'sys_app', strAppSysId, false);&#13;
+&#13;
+    for (var i = 0; i &lt; 10000; i++)&#13;
+    {&#13;
+        var strName = 'TestFileCount' + i;&#13;
+        var grScriptInclude = new GlideRecord('sys_script_include');&#13;
+        grScriptInclude.initialize();&#13;
+        grScriptInclude.sys_scope = strAppSysId;&#13;
+        grScriptInclude.name = strName;&#13;
+        grScriptInclude.script = 'function ' + strName + '() {}';&#13;
+        grScriptInclude.active = false;&#13;
+        if (!x_snc_devtools.GlideRecordInsert(grScriptInclude))&#13;
+        {&#13;
+            test.Log('Failed to insert Script Include ' + strName);&#13;
+            test.SetResult(false);&#13;
+            return test.GetResult();&#13;
+        }&#13;
+    }&#13;
+&#13;
+    var gaScriptIncludes = new GlideAggregate('sys_script_include');&#13;
+    gaScriptIncludes.addQuery('sys_scope','=',strAppSysId);&#13;
+    gaScriptIncludes.addAggregate('COUNT');&#13;
+    gaScriptIncludes.query();&#13;
+    if (!gaScriptIncludes.next() || Number(gaScriptIncludes.getAggregate('COUNT')) != 10000)&#13;
+    {&#13;
+        test.Log('Expected 10,000 Script Includes in Test Alpha.');&#13;
+        test.SetResult(false);&#13;
+        return test.GetResult();&#13;
+    }&#13;
+&#13;
     test.TestCase_InstanceScanCheck(strCheck, 'sys_app', strAppSysId, false);&#13;
 &#13;
     return test.GetResult();&#13;

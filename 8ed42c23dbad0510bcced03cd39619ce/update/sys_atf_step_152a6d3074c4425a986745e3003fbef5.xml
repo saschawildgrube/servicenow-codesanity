@@ -14,14 +14,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-01 09:40:11</sys_created_on>
         <sys_id>152a6d3074c4425a986745e3003fbef5</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>2</sys_mod_count>
         <sys_name>Run Server Side Script</sys_name>
         <sys_package display_value="CodeSanity WORK IN PROGRESS" source="x_snc_codesanity">8ed42c23dbad0510bcced03cd39619ce</sys_package>
         <sys_policy/>
         <sys_scope display_value="CodeSanity WORK IN PROGRESS">8ed42c23dbad0510bcced03cd39619ce</sys_scope>
         <sys_update_name>sys_atf_step_152a6d3074c4425a986745e3003fbef5</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-01 09:40:11</sys_updated_on>
+        <sys_updated_on>2026-12-01 09:49:37</sys_updated_on>
         <table/>
         <test display_value="CodeSanity - App type">fc1d8e8a136f47bc97ee08179588de05</test>
         <timeout/>
@@ -50,26 +50,21 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-01 09:40:11</sys_created_on>
         <sys_id>8dd0b5285ce349c4b161463dcee2dd7f</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>2</sys_mod_count>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-01 09:40:11</sys_updated_on>
+        <sys_updated_on>2026-12-01 09:49:37</sys_updated_on>
         <value>(function(outputs, steps, stepResult, assertEqual) {&#13;
     var test = new x_snc_devtools.TestAPI(outputs, steps, stepResult, assertEqual);&#13;
     test.SetResult(true);&#13;
 &#13;
     var strCheck = '1db402b2390f4a1899d2de708e57626c';&#13;
 &#13;
-    var grApp = new GlideRecord('sys_app');&#13;
-    grApp.initialize();&#13;
-    grApp.name = 'Test Alpha';&#13;
-    grApp.scope = 'x_test_alpha';&#13;
-    grApp.x_snc_devtools_type = 'development';&#13;
-    var strAppId = x_snc_devtools.GlideRecordInsert(grApp);&#13;
-    test.TestCase_InstanceScanCheck(strCheck, 'sys_app', strAppId, false);&#13;
+	strAppSysId = x_snc_devtools.AppCreate('Test Alpha','scoped','x_test_alpha');&#13;
+    test.TestCase_InstanceScanCheck(strCheck, 'sys_app', strAppSysId, true);&#13;
 &#13;
-    grApp.x_snc_devtools_type = '';&#13;
-    x_snc_devtools.GlideRecordUpdate(grApp);&#13;
-    test.TestCase_InstanceScanCheck(strCheck, 'sys_app', strAppId, true);&#13;
+	x_snc_devtools.RecordSetValue('sys_app',strAppSysId,'x_snc_devtools_type','entertainment');&#13;
+    test.TestCase_InstanceScanCheck(strCheck, 'sys_app', strAppSysId, false);&#13;
+&#13;
 &#13;
     return test.GetResult();&#13;
 &#13;

@@ -73,7 +73,8 @@
 	grDependency.dependency = strTargetAppId;&#13;
 	grDependency.name = 'Test Beta';&#13;
 	grDependency.versions = '1.0.0';&#13;
-	if (!x_snc_devtools.GlideRecordInsert(grDependency))&#13;
+	var strDependencyId = x_snc_devtools.GlideRecordInsert(grDependency);&#13;
+	if (!strDependencyId)&#13;
 	{&#13;
 		test.Log('Could not create the test dependency.');&#13;
 		test.SetResult(false);&#13;
@@ -81,11 +82,10 @@
 	}&#13;
 &#13;
 	x_snc_devtools.RecordSetValue('sys_app',strTargetAppId,'x_snc_devtools_type','entertainment');&#13;
-	test.TestCase_InstanceScanCheck(strCheck, 'sys_app', strSourceAppId, false);&#13;
+	test.TestCase_InstanceScanCheck(strCheck, 'x_snc_devtools_dependency', strDependencyId, false);&#13;
 &#13;
 	x_snc_devtools.RecordSetValue('sys_app',strTargetAppId,'x_snc_devtools_type','platform');&#13;
-	test.TestCase_InstanceScanCheck(strCheck, 'sys_app', strSourceAppId, true);&#13;
-	test.TestCase_InstanceScanCheck(strCheck, 'sys_app', strTargetAppId, false);&#13;
+	test.TestCase_InstanceScanCheck(strCheck, 'x_snc_devtools_dependency', strDependencyId, true);&#13;
 &#13;
 	return test.GetResult();&#13;
 &#13;

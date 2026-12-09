@@ -173,6 +173,7 @@
 		&lt;li&gt;Zurich is no longer actively supported.&lt;/li&gt;&#13;
 		&lt;li&gt;DevTools 1.148.0 is now required.&lt;/li&gt;&#13;
 		&lt;li&gt;Added Check "CodeSanity - App type".&lt;/li&gt;&#13;
+		&lt;li&gt;Added Check "CodeSanity - No dependencies on platform applications".&lt;/li&gt;&#13;
 		&lt;li&gt;Added Check "CodeSanity - Application file count" to flag applications with more than 10,000 application files.&lt;/li&gt;&#13;
 	&lt;/ol&gt;&#13;
 &#13;

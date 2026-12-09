@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="scan_table_check">
+    <scan_table_check action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>true</advanced>
+        <category>code_sanity</category>
+        <conditions/>
+        <description>Applications must not declare a dependency on an application with the DevTools App type Platform.</description>
+        <documentation_url/>
+        <finding_type>scan_finding</finding_type>
+        <name>CodeSanity - No dependencies on platform applications</name>
+        <priority>1</priority>
+        <resolution_details>Remove the dependency on the Platform application. Move shared functionality to an application that both applications can depend on.</resolution_details>
+        <run_condition/>
+        <score_max>100</score_max>
+        <score_min>0</score_min>
+        <score_scale>1</score_scale>
+        <script><![CDATA[(function (engine) {
+
+	if (x_snc_codesanity.IsCheckApplicableToRecord())
+	{
+		var grDependencies = new GlideRecord('x_snc_devtools_dependency');
+		grDependencies.addQuery('sys_scope','=',current.sys_id);
+		grDependencies.query();
+		while (grDependencies.next())
+		{
+			var grApp = x_snc_devtools.GetAppRecord(grDependencies.dependency);
+			if (x_snc_devtools.IsValidRecord(grApp))
+			{
+				if (x_snc_devtools.GetStringValue(grApp.x_snc_devtools_type) == 'platform')
+				{
+					engine.finding.increment();
+					return;
+				}
+			}
+		}
+	}
+
+})(engine);]]></script>
+        <short_description>An application must not depend on a Platform application</short_description>
+        <sys_class_name>scan_table_check</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 06:04:03</sys_created_on>
+        <sys_id>fb10002c77cc42dba3047b510ebefdff</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>CodeSanity - No dependencies on platform applications</sys_name>
+        <sys_package display_value="CodeSanity WORK IN PROGRESS" source="x_snc_codesanity">8ed42c23dbad0510bcced03cd39619ce</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="CodeSanity WORK IN PROGRESS">8ed42c23dbad0510bcced03cd39619ce</sys_scope>
+        <sys_update_name>scan_table_check_fb10002c77cc42dba3047b510ebefdff</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 06:04:03</sys_updated_on>
+        <table>sys_app</table>
+        <use_manifest>false</use_manifest>
+    </scan_table_check>
+    <sys_translated_text action="delete_multiple" query="documentkey=fb10002c77cc42dba3047b510ebefdff"/>
+</record_update>
